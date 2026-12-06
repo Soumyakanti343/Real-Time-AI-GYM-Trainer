@@ -44,15 +44,44 @@
    TYPOGRAPHY
 ========================================================= */
 
+/* Apply Inter to the main content and sidebar */
 .block-container,
-.block-container *,
-[data-testid="stSidebar"],
-[data-testid="stSidebar"] * {
+[data-testid="stSidebar"] {
   font-family: 'Inter', 'Segoe UI', sans-serif !important;
 }
 
-/* Main headings */
+/* Apply Inter to normal text elements */
+.block-container p,
+.block-container li,
+.block-container label,
+.block-container h1,
+.block-container h2,
+.block-container h3,
+.block-container h4,
+.block-container h5,
+.block-container h6,
+[data-testid="stSidebar"] p,
+[data-testid="stSidebar"] label {
+  font-family: 'Inter', 'Segoe UI', sans-serif !important;
+}
 
+/* Preserve Streamlit Material Icons */
+.material-icons,
+.material-symbols-rounded,
+.material-symbols-outlined,
+[data-testid="stIconMaterial"] {
+  font-family: 'Material Symbols Rounded' !important;
+  font-weight: normal !important;
+  font-style: normal !important;
+  letter-spacing: normal !important;
+  text-transform: none !important;
+  white-space: nowrap !important;
+  direction: ltr !important;
+  font-feature-settings: 'liga';
+  -webkit-font-feature-settings: 'liga';
+}
+
+/* Main headings */
 h1 {
   color: var(--blue-light) !important;
   font-size: 2.5rem !important;
@@ -72,7 +101,6 @@ h3, h4, h5, h6 {
 }
 
 /* Normal text */
-
 p, li, label {
   color: var(--text-secondary);
   line-height: 1.7;
@@ -80,14 +108,12 @@ p, li, label {
 }
 
 /* Bold text */
-
 strong, b {
   color: var(--green-light) !important;
   font-weight: 700 !important;
 }
 
 /* Links */
-
 a {
   color: var(--blue-light) !important;
   text-decoration: none !important;
@@ -97,6 +123,7 @@ a {
 a:hover {
   color: var(--green-primary) !important;
 }
+
 
 /* =========================================================
    MAIN LAYOUT
