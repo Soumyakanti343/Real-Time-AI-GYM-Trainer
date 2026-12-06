@@ -1,181 +1,447 @@
 /* =========================================================
+   AI GYM TRAINER – BLACK / BLUE / GREEN THEME
+========================================================= */
+
+:root {
+  /* Background */
+  --bg-primary: #070B12;
+  --bg-secondary: #0D1420;
+  --bg-card: #111C2B;
+  --bg-hover: #18283A;
+
+  /* Blue Theme */
+  --blue-primary: #2196F3;
+  --blue-light: #60A5FA;
+  --blue-glow: rgba(33, 150, 243, 0.25);
+
+  /* Green Theme */
+  --green-primary: #39FF88;
+  --green-light: #86FFB3;
+  --green-glow: rgba(57, 255, 136, 0.18);
+
+  /* Typography */
+  --text-primary: #F8FAFC;
+  --text-secondary: #CBD5E1;
+  --text-muted: #94A3B8;
+
+  /* Borders */
+  --border: rgba(96, 165, 250, 0.15);
+  --border-green: rgba(57, 255, 136, 0.25);
+
+  --transition: all 0.3s ease;
+}
+
+/* =========================================================
    GLOBAL THEME
 ========================================================= */
 
 .stApp {
-  background-color: #0A0D14;
-  color: #fff;
-}
-
-[data-testid="stSidebar"] {
-  background-color: #111520;
+  background: var(--bg-primary);
+  color: var(--text-primary);
 }
 
 /* =========================================================
-   TYPOGRAPHY (SCOPED – safer)
+   TYPOGRAPHY
 ========================================================= */
 
 .block-container,
-.block-container * {
-  font-family: 'AdobeClean', sans-serif !important;
+.block-container *,
+[data-testid="stSidebar"],
+[data-testid="stSidebar"] * {
+  font-family: 'Inter', 'Segoe UI', sans-serif !important;
+}
+
+/* Main headings */
+
+h1 {
+  color: var(--blue-light) !important;
+  font-size: 2.5rem !important;
+  font-weight: 800 !important;
+  letter-spacing: -1px !important;
+}
+
+h2 {
+  color: var(--green-primary) !important;
+  font-size: 1.9rem !important;
+  font-weight: 700 !important;
+}
+
+h3, h4, h5, h6 {
+  color: var(--blue-light) !important;
+  font-weight: 700 !important;
+}
+
+/* Normal text */
+
+p, li, label {
+  color: var(--text-secondary);
+  line-height: 1.7;
+  font-size: 15px;
+}
+
+/* Bold text */
+
+strong, b {
+  color: var(--green-light) !important;
+  font-weight: 700 !important;
+}
+
+/* Links */
+
+a {
+  color: var(--blue-light) !important;
+  text-decoration: none !important;
+  transition: var(--transition);
+}
+
+a:hover {
+  color: var(--green-primary) !important;
 }
 
 /* =========================================================
-   LAYOUT
+   MAIN LAYOUT
 ========================================================= */
 
 .block-container {
-  padding: 50px 3rem !important;
-  max-width: 750px !important;
+  padding: 3rem 3rem !important;
+  max-width: 1100px !important;
+}
+
+/* =========================================================
+   SIDEBAR
+========================================================= */
+
+[data-testid="stSidebar"] {
+  background: var(--bg-secondary);
+  border-right: 1px solid var(--border);
+}
+
+[data-testid="stSidebar"] p {
+  color: var(--text-secondary) !important;
+}
+
+[data-testid="stSidebar"] h1,
+[data-testid="stSidebar"] h2,
+[data-testid="stSidebar"] h3 {
+  color: var(--green-primary) !important;
+}
+
+[data-testid="stSidebar"] button {
+  transition: var(--transition);
 }
 
 /* =========================================================
    BUTTONS
 ========================================================= */
 
-button,
 .stButton button,
-.stDownloadButton button,
-.MuiBox-root button {
-  background-color: #181D2A !important;
-  border: 1px solid rgba(255, 255, 255, 0.08) !important;
-  border-radius: 0 !important;
-  font-family: 'AdobeClean', sans-serif !important;
+.stDownloadButton button {
+  background: linear-gradient(
+    135deg,
+    #111C2B,
+    #172A40
+  ) !important;
+
+  color: var(--blue-light) !important;
+
+  border: 1px solid var(--border) !important;
+  border-radius: 8px !important;
+
+  padding: 0.6rem 1.3rem !important;
+
+  font-family: 'Inter', sans-serif !important;
+  font-weight: 700 !important;
+
+  transition: var(--transition);
+}
+
+.stButton button:hover,
+.stDownloadButton button:hover {
+  background: linear-gradient(
+    135deg,
+    #142A40,
+    #183B50
+  ) !important;
+
+  color: var(--green-primary) !important;
+
+  border-color: var(--green-primary) !important;
+
+  transform: translateY(-3px);
+
+  box-shadow: 0 5px 20px var(--green-glow);
 }
 
 /* =========================================================
-   INPUTS & TEXT ELEMENTS
+   INPUTS
 ========================================================= */
 
 input,
 textarea,
-p,
-li,
-code,
-[data-testid="stSelectbox"] > div > div,
-[data-baseweb="select"] > div,
-[data-baseweb="popover"] ul,
-[data-baseweb="menu"] {
-  border-radius: 0 !important;
-  font-family: 'AdobeClean', sans-serif !important;
+[data-baseweb="select"] > div {
+  background: var(--bg-card) !important;
+  color: var(--text-primary) !important;
+
+  border: 1px solid var(--border) !important;
+  border-radius: 8px !important;
+
+  font-family: 'Inter', sans-serif !important;
+}
+
+input:focus,
+textarea:focus {
+  border-color: var(--blue-primary) !important;
+  box-shadow: 0 0 0 2px var(--blue-glow) !important;
+}
+
+input::placeholder,
+textarea::placeholder {
+  color: var(--text-muted) !important;
 }
 
 /* =========================================================
-   METRICS
+   METRIC CARDS
 ========================================================= */
 
 [data-testid="stMetric"] {
-  background-color: #181D2A;
-  border: 1px solid rgba(255, 255, 255, 0.08);
-  padding: 1rem 1.2rem;
-  border-radius: 0;
+  background: linear-gradient(
+    145deg,
+    #111C2B,
+    #0D1725
+  );
+
+  border: 1px solid var(--border);
+  border-radius: 12px;
+
+  padding: 1.3rem;
+
+  transition: var(--transition);
 }
 
-[data-testid="stMetric"] div {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
+[data-testid="stMetric"]:hover {
+  border-color: var(--green-primary);
+
+  transform: translateY(-4px);
+
+  box-shadow: 0 8px 25px var(--green-glow);
 }
 
 [data-testid="stMetricValue"] {
-  font-size: 1.5rem !important;
-  font-weight: 400 !important;
+  color: var(--green-primary) !important;
+  font-size: 1.9rem !important;
+  font-weight: 800 !important;
 }
 
 [data-testid="stMetricLabel"] {
-  font-size: 15px !important;
-  opacity: 0.6;
-}
-
-[data-testid="stMetric"] div label p {
-  font-size: 16px !important;
+  color: var(--blue-light) !important;
+  font-size: 14px !important;
+  font-weight: 600 !important;
 }
 
 /* =========================================================
-   CONTAINERS / CARDS
+   CONTAINERS & CARDS
 ========================================================= */
 
-.stContainer,
-.stExpander,
-.stTabs,
-.stColumns,
-.stPopover,
-.stAlertContainer,
-.stStatusContainer,
-.stMetric,
-.stTable,
-.stDataFrame,
-.stForm,
-.stSelectbox,
-[data-baseweb="select"] > div,
-[data-testid="stForm"],
-[data-testid="stMetric"],
-[data-testid="stNumberInputContainer"],
-[data-testid="stDataFrameColumnMenu"],
-[data-testid="stHeadingWithActionElements"],
-[data-testid="stCaptionContainer"] p,
-[data-testid="stAlertContentInfo"] p,
-[data-testid="stSidebarNavLink"],
-[data-testid="stMarkdownContainer"] h3,
+[data-testid="stVerticalBlockBorderWrapper"],
+[data-testid="stExpander"],
+[data-testid="stForm"] {
+  border-radius: 10px !important;
+}
+
+[data-testid="stExpander"] {
+  background: var(--bg-secondary);
+  border: 1px solid var(--border);
+  transition: var(--transition);
+}
+
+[data-testid="stExpander"]:hover {
+  border-color: var(--blue-primary);
+}
+
+/* =========================================================
+   TABS
+========================================================= */
+
+[data-testid="stTabs"] button {
+  color: var(--text-secondary) !important;
+  font-weight: 600 !important;
+  transition: var(--transition);
+}
+
+[data-testid="stTabs"] button[aria-selected="true"] {
+  color: var(--green-primary) !important;
+  border-bottom-color: var(--green-primary) !important;
+}
+
+[data-testid="stTabs"] button:hover {
+  color: var(--blue-light) !important;
+}
+
+/* =========================================================
+   DATAFRAME
+========================================================= */
+
+[data-testid="stDataFrame"],
+[data-testid="stTable"] {
+  border: 1px solid var(--border);
+  border-radius: 9px !important;
+  overflow: hidden;
+}
+
+/* =========================================================
+   FORMS
+========================================================= */
+
+[data-testid="stForm"] {
+  margin-top: 1.5rem !important;
+  padding: 1.5rem !important;
+
+  background: var(--bg-secondary) !important;
+  border: 1px solid var(--border) !important;
+  border-radius: 12px !important;
+}
+
+/* =========================================================
+   ALERTS
+========================================================= */
+
+[data-testid="stAlert"] {
+  border-radius: 9px !important;
+  border: 1px solid var(--border);
+}
+
+[data-testid="stAlert"] p {
+  color: var(--text-primary) !important;
+}
+
+/* =========================================================
+   FILE UPLOADER
+========================================================= */
+
+[data-testid="stFileUploader"] {
+  background: var(--bg-secondary);
+  border: 1px dashed var(--blue-primary);
+  border-radius: 10px;
+  padding: 0.8rem;
+  transition: var(--transition);
+}
+
+[data-testid="stFileUploader"]:hover {
+  border-color: var(--green-primary);
+  box-shadow: 0 0 15px var(--green-glow);
+}
+
+/* =========================================================
+   SLIDERS
+========================================================= */
+
+[data-testid="stSlider"] {
+  color: var(--green-primary);
+}
+
+[data-testid="stSlider"] [role="slider"] {
+  background: var(--green-primary) !important;
+}
+
+/* =========================================================
+   CHECKBOX & RADIO
+========================================================= */
+
+[data-testid="stCheckbox"] label,
+[data-testid="stRadio"] label {
+  color: var(--text-secondary) !important;
+}
+
+/* =========================================================
+   CAPTIONS
+========================================================= */
+
+[data-testid="stCaptionContainer"],
+[data-testid="stCaptionContainer"] p {
+  color: var(--text-muted) !important;
+  font-size: 13px !important;
+}
+
+/* =========================================================
+   SELECTBOX MENU
+========================================================= */
+
 [data-baseweb="popover"],
-[data-baseweb="menu"],
-div[role="menu"],
-div[role="menuitem"] {
-  border-radius: 0 !important;
-  font-family: 'AdobeClean', sans-serif !important;
+[data-baseweb="menu"] {
+  background: var(--bg-card) !important;
+}
+
+[data-baseweb="menu"] li {
+  color: var(--text-primary) !important;
+}
+
+[data-baseweb="menu"] li:hover {
+  background: var(--bg-hover) !important;
 }
 
 /* =========================================================
-   DATAFRAME FIX
+   SCROLLBAR
 ========================================================= */
 
-.stDataFrame,
-.stDataFrame div,
-.stDataFrameGlideDataEditor {
-  border-radius: 0 !important;
-  font-family: 'AdobeClean', sans-serif !important;
+::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--bg-primary);
+}
+
+::-webkit-scrollbar-thumb {
+  background: #263B52;
+  border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--blue-primary);
 }
 
 /* =========================================================
-   INTERACTIVE ELEMENTS
+   RESPONSIVE DESIGN
 ========================================================= */
 
-.stTextInput,
-.stTextArea,
-.stNumberInput,
-.stSlider,
-.stMultiselect,
-.stRadio,
-.stCheckbox,
-.stToggle,
-.stFileUploader,
-.stColorPicker,
-.stDateInput,
-.stTimeInput,
-.stCameraInput,
-[data-testid="stTextInput"] > div,
-[data-testid="stButton"] button,
-[data-testid="stBaseButton-secondaryFormSubmit"],
-[data-testid="stStatusWidget"] {
-  border-radius: 0 !important;
-  font-family: 'AdobeClean', sans-serif !important;
+@media screen and (max-width: 768px) {
+
+  .block-container {
+    padding: 1.5rem 1rem !important;
+  }
+
+  h1 {
+    font-size: 1.9rem !important;
+  }
+
+  h2 {
+    font-size: 1.5rem !important;
+  }
+
+  h3 {
+    font-size: 1.2rem !important;
+  }
+
+  [data-testid="stMetric"] {
+    padding: 0.9rem;
+  }
+
+  [data-testid="stMetricValue"] {
+    font-size: 1.4rem !important;
+  }
 }
 
 /* =========================================================
-   MARKDOWN
+   SMOOTH TRANSITIONS
 ========================================================= */
 
-[data-testid="stMarkdownContainer"] strong {
-  font-family: 'AdobeClean', sans-serif !important;
-}
-
-/* =========================================================
-   FORM
-========================================================= */
-
-.stForm {
-  margin-top: 2rem !important;
-  padding: 1.5rem 1rem !important;
-  background-color: #181D2A !important;
-  color: #fff;
+.stApp,
+[data-testid="stSidebar"],
+[data-testid="stMetric"],
+[data-testid="stExpander"],
+button,
+input,
+textarea {
+  transition: var(--transition);
 }
